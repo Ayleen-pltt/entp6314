@@ -70,14 +70,14 @@ The app uses these rules unless the seller's message says otherwise.
 
 ## Plans
 
-- **Free forever:** recording sales, the "Todo en un lugar" screen, and the Cobrar and Reponer nudges.
-- **Three paid tiers, monthly, in US dollars.** Each tier includes everything in the one below:
-  | Tier | Price a month | Adds |
+- **Free forever:** up to 90 sales a month (typed, pasted or spoken; imported history does not count), 10 voice notes and 5 "Pregúntale a VendeAI" questions a month, the "Todo en un lugar" screen, and the Cobrar and Reponer nudges. Past sales are never locked.
+- **Three paid tiers, monthly, in the seller's own currency** (Peru, Mexico, Colombia, Chile, Brazil, Argentina: the Peruvian prices converted and rounded; table in `pitch/pricing.md`). **US dollars** when the app is in English or the country is another one. Each tier includes everything in the one below:
+  | Tier | Price a month (Peru / US$) | Adds |
   |---|---|---|
-  | **Freedom** | $0 | everything in "Free forever" above |
-  | **Standard** | $5.99 | **Precios:** Precio nudges with suggested prices |
-  | **Medium** | $9.99 | **Cobrar:** ready-to-send payment reminders for every customer who owes |
-  | **Business** | $19.99 | **Vender más:** Promocionar nudges with promo messages, and restock advice before a catalog campaign |
+  | **Freedom** | S/0 / $0 | everything in "Free forever" above |
+  | **Standard** | S/19.90 / $5.99 | Unlimited sales; 100 voice notes and 30 questions a month; **Precios:** Precio nudges with suggested prices |
+  | **Medium** | S/34.90 / $9.99 | **Cobrar:** ready-to-send payment reminders for every customer who owes |
+  | **Business** | S/69.90 / $19.99 | **Vender más:** Promocionar nudges with promo messages, and restock advice before a catalog campaign |
 - **When the plans show:** only after the seller answers "Tu negocio". A "Nuestra sugerencia" card names one plan and why, then all four plans side by side. The AI (Gemini, task `plan`) picks the plan and writes the reason; the app accepts it only if the plan exists and the only number is that plan's price, otherwise it uses its own rule (the smallest plan covering the modules "Lo que te recomendamos" found). The seller can always stay on Freedom.
 - **Payment:** shown and charged in local currency at the day's rate where possible (Mercado Pago, Pix, OXXO, Yape); Stripe Checkout in test mode for the prototype.
 - **No add-on creep:** no more than three paid tiers, and nothing that is free today is ever moved into a paid tier.

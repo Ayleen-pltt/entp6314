@@ -2,7 +2,7 @@
 // Runs on the server only. It reads STRIPE_SECRET_KEY from the server's environment
 // and talks to Stripe; the browser only ever gets back a Stripe page address.
 //
-//   POST { tier, lang }   -> creates a Checkout Session and returns { url } (the Stripe-hosted page).
+//   POST { tier, lang, country } -> creates a Checkout Session and returns { url } (the Stripe-hosted page).
 //                            With the seller's Supabase token, the session carries their user id,
 //                            so /api/stripe-webhook can save the plan on their account.
 //   GET  ?session_id=...  -> asks Stripe whether that session was paid; returns { paid, tier }.
@@ -10,14 +10,34 @@
 //                            (Resend, see _email.js) and marks the session receipt_sent in Stripe.
 //
 // Refuses to work with live keys: both STRIPE_PUBLISHABLE_KEY and STRIPE_SECRET_KEY must be test keys.
-// Prices follow prd.md (Plans), in US cents, charged every month.
+// Prices follow prd.md (Plans), charged every month in the seller's own currency (MX, CO, PE, CL, BR, AR),
+// or in US dollars when the app is in English or the country is another one. Same rule and prices as
+// LOCAL_PRICES in app/index.html. The price always comes from this table, never from the browser.
+// Amounts are in Stripe's smallest unit: cents for every currency here except CLP, which has no decimals.
 import { sendEmail, receiptEmail } from './_email.js';
 
 const TIERS = {
-  1: { amount: 599, name: 'VendeAI Standard' },
-  2: { amount: 999, name: 'VendeAI Medium' },
-  3: { amount: 1999, name: 'VendeAI Business' }
+  1: { name: 'VendeAI Standard' },
+  2: { name: 'VendeAI Medium' },
+  3: { name: 'VendeAI Business' }
 };
+// Standard, Medium, Business in Stripe's smallest unit.
+const PRICES = {
+  usd: [599, 999, 1999],
+  pen: [1990, 3490, 6990],
+  mxn: [10900, 19900, 39900],
+  cop: [2090000, 3590000, 7190000],
+  clp: [5990, 10490, 20990],          // zero-decimal currency
+  brl: [3290, 5790, 11590],
+  ars: [899000, 1599000, 3199000]
+};
+const COUNTRY_CURRENCY = { PE: 'pen', MX: 'mxn', CO: 'cop', CL: 'clp', BR: 'brl', AR: 'ars' };
+const ZERO_DECIMAL = new Set(['clp']);
+const CURRENCY_TEXT = { usd: 'US$', pen: 'S/', mxn: 'MX$', cop: 'COP', clp: 'CLP', brl: 'R$', ars: 'ARS' };
+const NUMBER_LOCALE = { usd: 'en-US', pen: 'es-PE', mxn: 'es-MX', cop: 'es-CO', clp: 'es-CL', brl: 'pt-BR', ars: 'es-AR' };
+const WHOLE_PRICES = new Set(['mxn', 'cop', 'clp', 'ars']);   // shown without decimals, like in the app
+const priceWords = (cur, minor) => { const d = WHOLE_PRICES.has(cur) ? 0 : 2;
+  return (ZERO_DECIMAL.has(cur) ? minor : minor / 100).toLocaleString(NUMBER_LOCALE[cur] || 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
 const LOCALES = { es: 'es-419', pt: 'pt-BR', en: 'en' };
 const TIMEOUT_MS = 10000;
 const PER_MINUTE = 5;               // payment pages per visitor per minute (best effort, per server instance)
@@ -88,6 +108,7 @@ export async function POST(request) {
   const tier = TIERS[input && input.tier];
   if (!tier) return json(400, { error: 'bad_tier' });
   const lang = LOCALES[input.lang] ? input.lang : 'es';
+  const currency = input.lang !== 'en' && COUNTRY_CURRENCY[input.country] || 'usd';
   const origin = new URL(request.url).origin;
   // Whose payment this is, checked with Supabase, so the webhook can save the plan on that account.
   const userId = await accountId(request);
@@ -97,8 +118,8 @@ export async function POST(request) {
       ...who,
       mode: 'subscription',
       'line_items[0][quantity]': '1',
-      'line_items[0][price_data][currency]': 'usd',
-      'line_items[0][price_data][unit_amount]': String(tier.amount),
+      'line_items[0][price_data][currency]': currency,
+      'line_items[0][price_data][unit_amount]': String(PRICES[currency][input.tier - 1]),
       'line_items[0][price_data][recurring][interval]': 'month',
       'line_items[0][price_data][product_data][name]': tier.name,
       'metadata[tier]': String(input.tier),
@@ -137,7 +158,10 @@ export async function GET(request) {
 // Receipt by email, once per payment. A failure is only logged: the seller still sees "¡Pago recibido!".
 async function sendReceipt(sk, s, tier) {
   const t = TIERS[tier];
-  const mail = receiptEmail(s.metadata.lang, t.name.replace('VendeAI ', ''), (t.amount / 100).toFixed(2));
+  // What Stripe actually charged, in its own currency.
+  const cur = CURRENCY_TEXT[s.currency] ? s.currency : 'usd';
+  const minor = Number.isInteger(s.amount_total) ? s.amount_total : PRICES[cur][tier - 1];
+  const mail = receiptEmail(s.metadata.lang, t.name.replace('VendeAI ', ''), priceWords(cur, minor), CURRENCY_TEXT[cur]);
   const sent = await sendEmail(Object.assign({ to: s.customer_details && s.customer_details.email }, mail));
   if (sent) await stripe(sk, 'POST', 'checkout/sessions/' + s.id, { 'metadata[receipt_sent]': new Date().toISOString() })
     .catch(e => console.error('Could not mark the receipt as sent:', e.message));

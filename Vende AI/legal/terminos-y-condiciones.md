@@ -26,13 +26,13 @@ VendeAI **no** es un banco, **no** cobra a tus clientes por ti y **no** reemplaz
 
 ## 4. Lo que es gratis y lo que se paga
 
-- **Freedom, gratis para siempre:** anotar ventas, ver "Todo en un lugar" y los consejos de Cobrar y Reponer.
+- **Freedom, gratis para siempre:** hasta 90 ventas al mes (escritas, pegadas o por voz, con 10 notas de voz al mes), 5 preguntas al mes a "Pregúntale a VendeAI", "Todo en un lugar" y los consejos de Cobrar y Reponer. Las ventas que ya anotaste nunca se bloquean.
 - **Planes pagos, cada mes.** Cada plan incluye lo del anterior:
-  - **Standard (US$ 5.99 al mes):** precios sugeridos.
-  - **Medium (US$ 9.99 al mes):** además, recordatorios de cobro listos para enviar.
-  - **Business (US$ 19.99 al mes):** además, mensajes de promoción y qué reponer antes de cada campaña.
+  - **Standard (S/ 19.90 al mes en Perú):** ventas sin límite, 100 notas de voz y 30 preguntas a VendeAI al mes, y precios sugeridos.
+  - **Medium (S/ 34.90 al mes en Perú):** además, 300 notas de voz y 90 preguntas a VendeAI al mes, y recordatorios de cobro listos para enviar.
+  - **Business (S/ 69.90 al mes en Perú):** además, 1,000 notas de voz y 150 preguntas a VendeAI al mes, mensajes de promoción y qué reponer antes de cada campaña.
 - Después de que nos cuentas de tu negocio, te sugerimos un plan. La sugerencia la escribe una inteligencia artificial y es solo una recomendación: tú eliges, y siempre puedes quedarte en Freedom.
-- El precio exacto, en dólares o en la moneda de tu país, se muestra antes de pagar.
+- En México, Colombia, Chile, Brasil y Argentina pagas el precio equivalente en la moneda de tu país. Si usas la app en inglés o estás en otro país, pagas en dólares (US$ 5.99, 9.99 y 19.99). El precio exacto se muestra antes de pagar.
 - Pagas en la página de pago de Stripe o con los medios disponibles en tu país (por ejemplo Mercado Pago, OXXO o Yape). Esos pagos los procesa la empresa de pagos. **Nosotros nunca vemos ni guardamos los datos de tu tarjeta o cuenta.**
 - El plan se renueva cada mes hasta que lo canceles. Te avisamos antes de cada cobro.
 - Si algún día cambiamos un precio, te avisamos con al menos 30 días de anticipación, y puedes cancelar antes del cambio sin costo.

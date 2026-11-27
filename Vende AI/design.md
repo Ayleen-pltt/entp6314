@@ -189,11 +189,11 @@ Ideas that answer the "How might we" questions above, sorted by when to build th
 
 | Idea | Decision | Why |
 |---|---|---|
-| **#2 Voice notes** | Built. **Free plan: 10 voice notes a month**; paid plans have no limit for now. It is a core part of the product. | It helps exactly the seller we target, but turning voice into text is our main cost. A monthly limit keeps it free to try without breaking the free plan. |
+| **#2 Voice notes** | Built. **Voice notes a month: Freedom 10, Standard 100, Medium 300, Business 1,000** (no plan is unlimited). It is a core part of the product. | It helps exactly the seller we target, but turning voice into text is our main cost. A monthly limit keeps it free to try without breaking the free plan. |
 | **#6 Offline mode** | Build now, **for paid plans only**. | It is expensive to build, but failing offline is one of the top complaints about competitors, so it is a clear reason to pay. |
 | **#24 Human help on WhatsApp** | Next, **for paid plans only**. | A real person wins trust, but it costs too much to offer every free user. |
 
-**Offline: keep the basics free.** Today the app already works without internet for everyone: sales are saved on the phone, and a dropped signal never logs the seller out. That stays free, because "the app logged me out and I couldn't record my sale" is a top complaint about competitors (affinity map, theme 6), and recording a sale must always be free. The paid part of #6 is the **full** offline mode: everything syncs to her account when the internet returns, so sales recorded offline on one phone show up on her other devices and are never lost if the phone is lost.
+**Offline: keep the basics free.** Today the app already works without internet for everyone: sales are saved on the phone, and a dropped signal never logs the seller out. That stays free, because "the app logged me out and I couldn't record my sale" is a top complaint about competitors (affinity map, theme 6), and recording a sale must always be possible on the free plan (up to 90 a month). The paid part of #6 is the **full** offline mode: everything syncs to her account when the internet returns, so sales recorded offline on one phone show up on her other devices and are never lost if the phone is lost.
 
 ### Impact and effort (the 🟢 Build now ideas)
 
@@ -242,7 +242,7 @@ For Mariana, a catalog reseller who sells to friends, family, and coworkers on W
 ## What this means for the design
 
 Check every screen against Mariana:
-- **Recording a sale is always free and always in reach.** The sale box is on Anotar, the first tab. Never put a lock, a price or a "Pro" badge near it. Only voice notes have a monthly limit, and typing or pasting always stays free.
+- **Recording a sale is always in reach.** The sale box is on Anotar, the first tab. Never put a lock, a price or a "Pro" badge near it. Freedom records up to 90 sales a month (10 of them can be voice notes); when they run out, a plain message under the box says so and links to the plans. Paid plans have unlimited typed sales and a monthly voice cap. Past sales are never locked.
 - **No forms first.** One box where she pastes, types or says the sale. Fields only appear on the confirm card, already filled, for her to check.
 - **Nothing is saved without her tap.** The confirm card always shows what will be saved, and has one clear button.
 - **Her words, not an accountant's.** "Quién te debe", "Lo que tienes", "Lo que ganaste": never SKU, COGS, inventory or margin (the table in `prd.md`).
@@ -250,7 +250,7 @@ Check every screen against Mariana:
 - **Sizes, colors, installments and wholesale prices** are part of the normal screens, not hidden settings.
 - **Weak signal is normal.** She is never logged out because the internet dropped. When the AI or the weather can't load, one calm line says so and everything else keeps working.
 - **The assistant suggests; she decides.** Reminders are written for her to send from her own WhatsApp. VendeAI never writes to her customers by itself, and never pretends to be a person.
-- **Paid plans sell money recovered.** Show what a plan brings in, for example "reminders ready to send", next to a price around US$5.99.
+- **Paid plans sell money recovered.** Show what a plan brings in, for example "reminders ready to send", next to a price around S/19.90 (the same price in each country's own currency; US$5.99 in English or other countries).
 - **Familiar feel.** Big, clear buttons, chat-like examples, and WhatsApp-style messages. It should feel as easy as WhatsApp, not like an office program.
 
 From the interviews:
@@ -499,6 +499,6 @@ Same brand in a simpler form, light only, because email apps do not load our fon
 - **Logo in Arena:** Arena is "never text", but the logo is letters, and Arena on Marfil is very faint (1.7:1). Keep "Vende" in Negro and only "AI" in Arena, or make the logo Negro in light mode?
 - Where does **#10 Import an Excel sheet** go: Quick wins or Big bets? It is in Build now but in neither group.
 - Is **The vibe** draft approved? Its first four lines were proposed from the research.
-- Do **paid plans** need a voice-note limit? The Decision says "get more"; for now there is no limit.
+- Paid-plan voice caps (100 / 300 / 1,000 a month) are a first guess: check them against real use in the Peru pilot.
 - Do sellers need a **light/dark button**, or is following the phone's setting enough?
 - **Interviews:** 3 of 8 done. Still needed: catalog/direct sellers (the main segment) and sellers who rely heavily on credit.

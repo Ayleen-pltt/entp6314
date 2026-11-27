@@ -280,26 +280,56 @@
   .pl-basis { font-size: 1rem; color: var(--muted-foreground); margin-top: 2px; }
   .pl-name { font-family: var(--font-heading); font-size: 2rem; font-weight: 600; line-height: 1.1; margin-top: 12px; }
   .pl-price { font-size: 1.5rem; margin-top: 2px; }
-  .pl-price small, .pl-col .pr small { font-family: var(--font-body); font-size: 0.75rem; font-weight: 400; opacity: 0.75; }
+  .pl-price small { font-family: var(--font-body); font-size: 0.75rem; font-weight: 400; opacity: 0.75; }
   .pl-why { font-size: 1rem; margin: 10px 0 14px; border-left: 2px solid var(--accent); padding-left: 10px; }
   .pl-note { font-size: 0.875rem; color: var(--muted-foreground); margin-top: 10px; }
   .plpick .btn { display: inline-block; width: auto; margin-top: 0; }
   .pl-sug .pill { background: var(--accent); color: var(--accent-foreground); }
-  .pl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
-  .pl-col { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; text-align: center; }
-  .pl-col.sug { border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
-  .pl-col .nm { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--muted-foreground); }
-  .pl-col .pr { font-size: 1.25rem; }
-  .pl-col .wh { font-size: 0.875rem; color: var(--muted-foreground); flex: 1; }
-  .pl-col .btn, .pl-col .pill { align-self: center; padding: 6px 12px; font-size: 0.875rem; }
-  .pl-col .tag-sug { font-size: 0.75rem; color: var(--muted-foreground); font-weight: 700; }
-  @media (max-width: 380px) { .pl-grid { grid-template-columns: repeat(2, 1fr); } }
+  .plan-cards { display: grid; gap: 16px; margin-top: 16px; }
+  .plan-card { position: relative; background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 16px; }
+  .plan-card.best { border: 2px solid var(--accent); padding-top: 32px; }
+  .plan-ribbon { position: absolute; top: 0; left: 16px; background: var(--accent); color: var(--accent-foreground); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 12px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+  .plan-name { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin: 0; }
+  .plan-tag { font-size: 0.875rem; color: var(--muted-foreground); margin: 0; }
+  .plan-price { font-size: 2rem; line-height: 1.2; margin-top: 8px; }
+  .plan-price small { font-family: var(--font-body); font-size: 0.875rem; font-weight: 400; color: var(--muted-foreground); }
+  .plan-for-you { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); margin: 4px 0 0; }
+  .plpick .plan-card .btn { display: block; width: 100%; margin-top: 12px; }
+  .plan-card .pill { display: inline-block; margin-top: 12px; }
+  .plan-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); border-top: 1px solid var(--border); margin: 16px 0 4px; padding-top: 12px; }
+  .pl-incl-all { font-size: 0.875rem; color: var(--muted-foreground); margin: 0 0 4px; }
+  .plan-list { list-style: none; margin: 0; padding: 0; }
+  .plan-list li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; margin: 4px 0; font-size: 1rem; }
+  .ck { width: 16px; height: 16px; margin-top: 4px; fill: none; stroke: var(--paid); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pl-incl { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 4px 12px; }
+  .pl-incl summary { cursor: pointer; font-weight: 700; padding: 8px 0; min-height: 40px; display: flex; align-items: center; }
+  .plan-cmp { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 8px; font-size: 0.875rem; }
+  .plan-cmp thead th { font-size: 0.75rem; font-weight: 700; text-align: center; padding: 8px 2px; }
+  .plan-cmp .cmp-label th { text-align: left; font-weight: 400; color: var(--muted-foreground); border-top: 1px solid var(--border); padding: 8px 0 0; }
+  .plan-cmp td { text-align: center; padding: 4px 2px 8px; }
+  .plan-cmp td .ck { margin-top: 0; vertical-align: middle; }
+  .plan-cmp .best { background: var(--muted); }
+  .plan-cmp .no { color: var(--muted-foreground); }
+  .pl-incl-note { font-size: 0.875rem; color: var(--muted-foreground); margin: 12px 0 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   #planStep .box { max-width: 520px; }
   .onboard .biz .toggle { background: var(--card); }
   .onboard .btn.ghost { margin-top: 8px; }
   .soon { margin-top: 20px; font-size: 1rem; color: var(--muted-foreground); background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius-md); padding: 10px 12px; }
 
   .ai-tag { font-family: var(--font-heading); font-size: 0.875rem; color: var(--muted-foreground); margin: -8px 0 12px; }
+  .ai-sum { font-size: 1rem; margin: 0 0 12px; }
+  .ask { margin-bottom: 16px; }
+  .ask-sub { margin: 0 0 10px; }
+  .ask .btn { width: 100%; }
+  .ask-ans { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .ask-ans p { margin: 0 0 6px; }
+  .ask-none { color: var(--muted-foreground); }
+  .ask-from { font-family: var(--font-heading); font-size: 0.875rem; color: var(--muted-foreground); margin: 10px 0 4px !important; }
+  .ask-src { margin: 0; padding-left: 20px; color: var(--muted-foreground); }
+  .ask-src li { margin: 2px 0; }
+  .ask-left { margin: 8px 0 0; }
+  .ai-warn { font-size: 1rem; margin: 0 0 12px; padding-left: 10px; border-left: 3px solid var(--owed); }
   .assistant { border-left: 3px solid var(--accent); }
   .assistant .as-text { margin-top: 4px; font-size: 1rem; }
   .assistant .tag { margin-left: 0; }
@@ -336,7 +366,7 @@
   .legal-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .legal-links a { color: var(--muted-foreground); display: inline-flex; align-items: center; min-height: 40px; }
   /* Tap targets: at least 40px high (design.md, Accessibility). */
-  .linkbtn, .lang button, .bizbtn, .seg button, .chips button, .btn.sm, .install .btn, .pl-col .btn, .stock-input { min-height: 40px; }
+  .linkbtn, .lang button, .bizbtn, .seg button, .chips button, .btn.sm, .install .btn, .stock-input { min-height: 40px; }
 </style>
 </head>
 <body class="auth-wait bg-notebook">
@@ -489,6 +519,7 @@
       <button data-period="month" data-t="periodMonth"></button>
     </div>
   </div>
+  <div id="askBox"></div>
   <div id="homeBody"></div>
 </section>
 
@@ -538,7 +569,10 @@ const I18N = {
     inputPh: 'Ej.: "Vendí 2 labiales a María, pagó la mitad y el resto el viernes"',
     readBtn: 'Leer venta',
     voiceStart: 'Grabar nota de voz', voiceStop: 'Detener y enviar', voiceCancel: 'Cancelar', voiceRec: 'Te escucho… {time}', voiceWorking: 'Pasando tu nota a texto…',
-    voiceLimit: 'Usaste tus {n} notas de voz de este mes. Puedes seguir escribiendo o pegando tus ventas, gratis siempre, o pasarte a un plan para dictar sin límite.',
+    voiceLimit: 'Usaste tus {n} notas de voz de este mes. Puedes seguir escribiendo o pegando tus ventas, o pasarte a {plan} para tener {m} al mes.',
+    voiceLimitTop: 'Usaste tus {n} notas de voz de este mes. Puedes seguir escribiendo o pegando tus ventas. Se renuevan el 1 de cada mes.',
+    salesLimit: 'Ya anotaste tus {n} ventas gratis de este mes. Para seguir anotando, pásate a {plan}. Tus ventas siguen aquí, y el 1 del mes se renuevan.',
+    salesLeft: 'Te quedan {n} ventas gratis este mes.', salesLeftOne: 'Te queda 1 venta gratis este mes.', seePlans: 'Ver planes',
     voiceLeft: 'Te quedan {n} notas de voz este mes.', voiceLeftOne: 'Te queda 1 nota de voz este mes.', voiceLeftNone: 'Ya no te quedan notas de voz este mes.', voiceDenied: 'Para usar el micrófono, permite el acceso en tu navegador. También puedes escribir la venta.',
     voiceNoMic: 'No encontramos un micrófono. Puedes escribir la venta.', voiceEmpty: 'No te escuché. Prueba otra vez, un poco más cerca del teléfono.',
     voiceFail: 'No pudimos pasar tu nota a texto. Inténtalo otra vez o escribe la venta.', voiceOffline: 'Sin internet no puedo escuchar notas de voz. Escribe la venta y la leo igual.', tabChannels: 'Mi negocio',
@@ -635,15 +669,27 @@ const I18N = {
     plTitle: 'Tu plan',
     plEyebrow: 'Nuestra sugerencia', plBasis: 'Basada en lo que nos contaste de tu negocio.',
     plMonth: 'al mes', plFreePrice: 'Gratis',
-    plShort: { 0: 'Anotar ventas y ver todo en un lugar', 1: '+ Precios sugeridos', 2: '+ Recordatorios de cobro', 3: '+ Promociones y campañas' },
+    plShort: { 0: 'Hasta 90 ventas al mes y todo en un lugar', 1: '+ Ventas sin límite y precios sugeridos', 2: '+ Recordatorios de cobro', 3: '+ Promociones y campañas' },
     plWhyRule: 'Te sugerimos {name} {reasons}.',
-    plWhyFree: 'Con lo que nos contaste, Freedom te alcanza por ahora: es gratis para siempre.',
+    plWhyFree: 'Con lo que nos contaste, Freedom te alcanza por ahora: es gratis y anota hasta 90 ventas al mes.',
     plByAI: 'Sugerencia escrita con IA. La app revisó el plan y el precio.', plThinking: 'Pensando en el plan que más te conviene…',
     plSugTag: 'Sugerido', plPayName: 'Pagar {name}', plPay: 'Elegir', plYours: 'Tu plan', plKeepFree: 'Seguir gratis por ahora',
     plAskBiz: 'Cuéntanos de tu negocio y te sugerimos el plan que más te conviene.', plAskBizBtn: 'Contar de mi negocio',
     plOpening: 'Abriendo la página de pago…',
     plErr: { not_ready: 'Los pagos aún no están listos.', offline: 'Sin internet. Prueba de nuevo cuando tengas conexión.', down: 'No pudimos abrir la página de pago. Prueba en un momento.' },
     plPaidToast: 'Listo: ya tienes {name}.',
+    plInclHead: 'Incluye', plInclAll: 'Todo lo de {name}, más:', plBest: 'Recomendado', plForYou: 'Sugerido para ti',
+    plTag: { 0: 'Para empezar a anotar', 1: 'Ventas sin límite y buenos precios', 2: 'Para cobrar lo que te deben', 3: 'Para vender más' },
+    plCompare: 'Comparar todos los planes', plCmpYes: 'Incluido', plCmpNo: 'No incluido', plCmpVAll: 'Sin límite',
+    plCmpRows: ['Ventas al mes', 'Notas de voz al mes', 'Preguntas a VendeAI al mes', 'Todo en un lugar', 'Consejos de Cobrar y Reponer', 'Subir ventas de Excel', 'Precios sugeridos', 'Recordatorios por WhatsApp', 'Mensajes de promoción', 'Qué reponer antes de cada campaña'],
+    plIncl: {
+      0: ['Hasta 90 ventas al mes, escritas, pegadas o por voz', '10 notas de voz al mes', '5 preguntas a VendeAI al mes', 'Todo en un lugar: lo que ganaste, quién te debe y tu stock', 'Consejos de Cobrar y Reponer cada día', 'Subir tus ventas de Excel o Google Sheets', 'Tus ventas se guardan aunque no tengas internet'],
+      1: ['Ventas sin límite', '100 notas de voz al mes', '30 preguntas a VendeAI al mes', 'Precios sugeridos que cubren todo lo que te cuesta'],
+      2: ['300 notas de voz al mes', '90 preguntas a VendeAI al mes', 'Recordatorios de cobro listos para enviar por WhatsApp a cada persona que te debe, con el monto y la fecha'],
+      3: ['1,000 notas de voz al mes', '150 preguntas a VendeAI al mes', 'Mensajes de promoción listos para publicar', 'Qué reponer antes de cada campaña de catálogo']
+    },
+    plCur: 'Precios en {cur}, cada mes. Cancelas cuando quieras.',
+    curNames: { PE: 'soles', MX: 'pesos mexicanos', CO: 'pesos colombianos', CL: 'pesos chilenos', BR: 'reales', AR: 'pesos argentinos', USD: 'dólares (US$)' },
     mods: { cobrar: ['Módulo Cobrar', 'Recordatorios listos para enviar por WhatsApp a quien te debe.'], precios: ['Módulo Precios', 'Te sugiere precios que cubren todo lo que te cuesta.'], vender: ['Módulo Vender más', 'Mensajes de promoción listos y qué reponer antes de cada campaña.'] },
     why: { credit: 'porque vendes fiado o en cuotas', cobrar: 'porque cobrar te cuesta', precios: 'porque poner precios te cuesta', ganancia: 'para que cada venta te deje ganancia', wholesale: 'porque manejas precio por mayor y al detalle', vender: 'porque quieres vender más', catalogo: 'porque vendes por catálogo', reponer: 'porque quieres saber qué reponer' },
     hCostPriceW: 'Te costó {cost} · lo vendes a {price} · por mayor {wholesale}',
@@ -691,6 +737,21 @@ const I18N = {
     fSignIn: 'Entra a tu cuenta para guardar archivos.',
     aiReading: 'Leyendo…',
     aiRead: 'Leído con IA. Revisa antes de guardar.',
+    aiNeedsHuman: 'Mira bien esta venta: el mensaje no está del todo claro.',
+    aiPartial: 'La IA no pudo leer todo este mensaje. Revisa cada campo antes de guardar.',
+    askLeft: 'Te quedan {n} preguntas este mes.', askLeftOne: 'Te queda 1 pregunta este mes.', askLeftNone: 'Ya no te quedan preguntas este mes.',
+    askLimit: 'Usaste tus {n} preguntas de este mes. Pásate a {plan} para tener {m} al mes.', askLimitTop: 'Usaste tus {n} preguntas de este mes. Se renuevan el 1 de cada mes.',
+    askTitle: 'Pregúntale a VendeAI', askSub: 'Responde solo con tus ventas, clientes, productos y el archivo que elijas.',
+    askLabel: 'Tu pregunta', askPh: 'Ej.: ¿Cuánto me debe María?', askBtn: 'Preguntar', askBusy: 'Buscando en tus datos…',
+    askFile: 'Preguntar también sobre un archivo (opcional)', askNoFile: 'Ningún archivo',
+    askNotFound: 'No encontré esto en tus datos.', askUnsure: 'No pude confirmar esa respuesta con tus datos, así que no la muestro.',
+    askEmpty: 'Escribe tu pregunta.', askDown: 'No pude preguntar ahora. Intenta de nuevo en un momento.',
+    askFileBig: 'Ese archivo es muy grande para preguntar (máximo 3 MB).', askFileOld: 'Ese Excel es del formato antiguo (.xls). Guárdalo como .xlsx para preguntar.',
+    askFileErr: 'No se pudo abrir el archivo. Intenta de nuevo.', askFileCheck: 'Revisa el archivo: los números que vienen de él no los pudimos comprobar.',
+    askFrom: 'De dónde sale', askPeriods: { today: 'hoy', yesterday: 'ayer', week: 'esta semana', month: 'este mes' },
+    srcSale: 'Venta del {date}: {qty} × {product}, {customer}', srcCustomer: 'Cliente: {name}', srcProduct: 'Producto: {name}',
+    srcSummary: 'Resumen de {period}', srcDebts: 'Resumen de lo que te deben', srcFile: 'Archivo: {name}',
+    hUrgent: 'Urgente',
     aiFail: {
       slow: 'La IA tardó demasiado, así que usamos el lector básico. Revisa bien la tarjeta.',
       busy: 'La IA está muy ocupada en este momento, así que usamos el lector básico. Revisa bien la tarjeta.',
@@ -814,7 +875,10 @@ const I18N = {
     inputPh: 'Ex.: "Vendi 2 batons para a Maria, ela pagou metade e o resto na sexta"',
     readBtn: 'Ler venda',
     voiceStart: 'Gravar nota de voz', voiceStop: 'Parar e enviar', voiceCancel: 'Cancelar', voiceRec: 'Estou ouvindo… {time}', voiceWorking: 'Passando sua nota para texto…',
-    voiceLimit: 'Você usou suas {n} notas de voz deste mês. Pode continuar escrevendo ou colando suas vendas, grátis sempre, ou mudar para um plano e ditar sem limite.',
+    voiceLimit: 'Você usou suas {n} notas de voz deste mês. Pode continuar escrevendo ou colando suas vendas, ou mudar para o {plan} e ter {m} por mês.',
+    voiceLimitTop: 'Você usou suas {n} notas de voz deste mês. Pode continuar escrevendo ou colando suas vendas. Elas se renovam no dia 1 de cada mês.',
+    salesLimit: 'Você já anotou suas {n} vendas grátis deste mês. Para continuar anotando, mude para o {plan}. Suas vendas continuam aqui, e no dia 1 do mês elas se renovam.',
+    salesLeft: 'Restam {n} vendas grátis este mês.', salesLeftOne: 'Resta 1 venda grátis este mês.', seePlans: 'Ver planos',
     voiceLeft: 'Restam {n} notas de voz este mês.', voiceLeftOne: 'Resta 1 nota de voz este mês.', voiceLeftNone: 'Não restam notas de voz este mês.', voiceDenied: 'Para usar o microfone, permita o acesso no navegador. Você também pode escrever a venda.',
     voiceNoMic: 'Não encontramos um microfone. Você pode escrever a venda.', voiceEmpty: 'Não ouvi nada. Tente de novo, um pouco mais perto do telefone.',
     voiceFail: 'Não conseguimos passar sua nota para texto. Tente de novo ou escreva a venda.', voiceOffline: 'Sem internet não consigo ouvir notas de voz. Escreva a venda e eu leio do mesmo jeito.', tabChannels: 'Meu negócio',
@@ -911,15 +975,27 @@ const I18N = {
     plTitle: 'Seu plano',
     plEyebrow: 'Nossa sugestão', plBasis: 'Com base no que você contou do seu negócio.',
     plMonth: 'por mês', plFreePrice: 'Grátis',
-    plShort: { 0: 'Anotar vendas e ver tudo num só lugar', 1: '+ Preços sugeridos', 2: '+ Lembretes de cobrança', 3: '+ Promoções e campanhas' },
+    plShort: { 0: 'Até 90 vendas por mês e tudo num só lugar', 1: '+ Vendas sem limite e preços sugeridos', 2: '+ Lembretes de cobrança', 3: '+ Promoções e campanhas' },
     plWhyRule: 'Sugerimos o {name} {reasons}.',
-    plWhyFree: 'Com o que você contou, o Freedom já basta por enquanto: é grátis para sempre.',
+    plWhyFree: 'Com o que você contou, o Freedom já basta por enquanto: é grátis e anota até 90 vendas por mês.',
     plByAI: 'Sugestão escrita com IA. O app conferiu o plano e o preço.', plThinking: 'Pensando no plano que mais combina com você…',
     plSugTag: 'Sugerido', plPayName: 'Pagar {name}', plPay: 'Escolher', plYours: 'Seu plano', plKeepFree: 'Continuar grátis por enquanto',
     plAskBiz: 'Conte do seu negócio e sugerimos o plano que mais combina com você.', plAskBizBtn: 'Contar do meu negócio',
     plOpening: 'Abrindo a página de pagamento…',
     plErr: { not_ready: 'Os pagamentos ainda não estão prontos.', offline: 'Sem internet. Tente de novo quando tiver conexão.', down: 'Não conseguimos abrir a página de pagamento. Tente daqui a pouco.' },
     plPaidToast: 'Pronto: você já tem o {name}.',
+    plInclHead: 'Inclui', plInclAll: 'Tudo do {name}, mais:', plBest: 'Recomendado', plForYou: 'Sugerido para você',
+    plTag: { 0: 'Para começar a anotar', 1: 'Vendas sem limite e bons preços', 2: 'Para cobrar o que te devem', 3: 'Para vender mais' },
+    plCompare: 'Comparar todos os planos', plCmpYes: 'Incluído', plCmpNo: 'Não incluído', plCmpVAll: 'Sem limite',
+    plCmpRows: ['Vendas por mês', 'Notas de voz por mês', 'Perguntas ao VendeAI por mês', 'Tudo num só lugar', 'Dicas de Cobrar e Repor', 'Subir vendas do Excel', 'Preços sugeridos', 'Lembretes pelo WhatsApp', 'Mensagens de promoção', 'O que repor antes de cada campanha'],
+    plIncl: {
+      0: ['Até 90 vendas por mês, escritas, coladas ou por voz', '10 notas de voz por mês', '5 perguntas ao VendeAI por mês', 'Tudo num só lugar: quanto você ganhou, quem te deve e seu estoque', 'Dicas de Cobrar e Repor todo dia', 'Subir suas vendas do Excel ou Google Sheets', 'Suas vendas ficam salvas mesmo sem internet'],
+      1: ['Vendas sem limite', '100 notas de voz por mês', '30 perguntas ao VendeAI por mês', 'Preços sugeridos que cobrem tudo o que te custa'],
+      2: ['300 notas de voz por mês', '90 perguntas ao VendeAI por mês', 'Lembretes de cobrança prontos para enviar pelo WhatsApp a cada pessoa que te deve, com o valor e a data'],
+      3: ['1.000 notas de voz por mês', '150 perguntas ao VendeAI por mês', 'Mensagens de promoção prontas para publicar', 'O que repor antes de cada campanha de catálogo']
+    },
+    plCur: 'Preços em {cur}, por mês. Você cancela quando quiser.',
+    curNames: { PE: 'soles', MX: 'pesos mexicanos', CO: 'pesos colombianos', CL: 'pesos chilenos', BR: 'reais', AR: 'pesos argentinos', USD: 'dólares (US$)' },
     mods: { cobrar: ['Módulo Cobrar', 'Lembretes prontos para enviar pelo WhatsApp a quem te deve.'], precios: ['Módulo Preços', 'Sugere preços que cobrem tudo o que te custa.'], vender: ['Módulo Vender mais', 'Mensagens de promoção prontas e o que repor antes de cada campanha.'] },
     why: { credit: 'porque você vende fiado ou parcelado', cobrar: 'porque cobrar é difícil para você', precios: 'porque colocar preços é difícil para você', ganancia: 'para que cada venda te dê lucro', wholesale: 'porque você tem preço de atacado e de varejo', vender: 'porque você quer vender mais', catalogo: 'porque você vende por catálogo', reponer: 'porque você quer saber o que repor' },
     hCostPriceW: 'Te custou {cost} · você vende por {price} · atacado {wholesale}',
@@ -967,6 +1043,21 @@ const I18N = {
     fSignIn: 'Entre na sua conta para guardar arquivos.',
     aiReading: 'Lendo…',
     aiRead: 'Lido com IA. Confira antes de salvar.',
+    aiNeedsHuman: 'Confira bem esta venda: a mensagem não está muito clara.',
+    aiPartial: 'A IA não conseguiu ler toda esta mensagem. Confira cada campo antes de salvar.',
+    askLeft: 'Restam {n} perguntas este mês.', askLeftOne: 'Resta 1 pergunta este mês.', askLeftNone: 'Não restam perguntas este mês.',
+    askLimit: 'Você usou suas {n} perguntas deste mês. Mude para o {plan} e tenha {m} por mês.', askLimitTop: 'Você usou suas {n} perguntas deste mês. Elas se renovam no dia 1 de cada mês.',
+    askTitle: 'Pergunte ao VendeAI', askSub: 'Responde só com suas vendas, clientes, produtos e o arquivo que você escolher.',
+    askLabel: 'Sua pergunta', askPh: 'Ex.: Quanto a Maria me deve?', askBtn: 'Perguntar', askBusy: 'Procurando nos seus dados…',
+    askFile: 'Perguntar também sobre um arquivo (opcional)', askNoFile: 'Nenhum arquivo',
+    askNotFound: 'Não encontrei isso nos seus dados.', askUnsure: 'Não consegui confirmar essa resposta com seus dados, então não vou mostrá-la.',
+    askEmpty: 'Escreva sua pergunta.', askDown: 'Não consegui perguntar agora. Tente de novo em um momento.',
+    askFileBig: 'Esse arquivo é grande demais para perguntar (máximo 3 MB).', askFileOld: 'Esse Excel é do formato antigo (.xls). Salve como .xlsx para perguntar.',
+    askFileErr: 'Não foi possível abrir o arquivo. Tente de novo.', askFileCheck: 'Confira o arquivo: os números que vêm dele não puderam ser verificados.',
+    askFrom: 'De onde vem', askPeriods: { today: 'hoje', yesterday: 'ontem', week: 'esta semana', month: 'este mês' },
+    srcSale: 'Venda de {date}: {qty} × {product}, {customer}', srcCustomer: 'Cliente: {name}', srcProduct: 'Produto: {name}',
+    srcSummary: 'Resumo de {period}', srcDebts: 'Resumo do que te devem', srcFile: 'Arquivo: {name}',
+    hUrgent: 'Urgente',
     aiFail: {
       slow: 'A IA demorou demais, então usamos o leitor básico. Confira bem o cartão.',
       busy: 'A IA está muito ocupada agora, então usamos o leitor básico. Confira bem o cartão.',
@@ -1090,7 +1181,10 @@ const I18N = {
     inputPh: 'E.g.: "I sold 2 lipsticks to María, she paid half and the rest on Friday"',
     readBtn: 'Read sale',
     voiceStart: 'Record a voice note', voiceStop: 'Stop and send', voiceCancel: 'Cancel', voiceRec: 'Listening… {time}', voiceWorking: 'Turning your note into text…',
-    voiceLimit: 'You used your {n} voice notes this month. You can keep typing or pasting your sales, free always, or move to a plan to speak without a limit.',
+    voiceLimit: 'You used your {n} voice notes this month. You can keep typing or pasting your sales, or move to {plan} to get {m} a month.',
+    voiceLimitTop: 'You used your {n} voice notes this month. You can keep typing or pasting your sales. They renew on the 1st of each month.',
+    salesLimit: 'You recorded your {n} free sales this month. To keep recording, move to {plan}. Your sales stay here, and they renew on the 1st.',
+    salesLeft: '{n} free sales left this month.', salesLeftOne: '1 free sale left this month.', seePlans: 'See plans',
     voiceLeft: '{n} voice notes left this month.', voiceLeftOne: '1 voice note left this month.', voiceLeftNone: 'No voice notes left this month.', voiceDenied: 'To use the microphone, allow it in your browser. You can also type the sale.',
     voiceNoMic: 'We couldn’t find a microphone. You can type the sale.', voiceEmpty: 'I didn’t hear you. Try again, a little closer to the phone.',
     voiceFail: 'We couldn’t turn your note into text. Try again or type the sale.', voiceOffline: 'Without internet I can’t hear voice notes. Type the sale and I’ll still read it.', tabChannels: 'My business',
@@ -1187,15 +1281,27 @@ const I18N = {
     plTitle: 'Your plan',
     plEyebrow: 'Our suggestion', plBasis: 'Based on what you told us about your business.',
     plMonth: 'a month', plFreePrice: 'Free',
-    plShort: { 0: 'Record sales and see everything in one place', 1: '+ Suggested prices', 2: '+ Payment reminders', 3: '+ Promos and campaigns' },
+    plShort: { 0: 'Up to 90 sales a month and everything in one place', 1: '+ Unlimited sales and suggested prices', 2: '+ Payment reminders', 3: '+ Promos and campaigns' },
     plWhyRule: 'We suggest {name} {reasons}.',
-    plWhyFree: 'From what you told us, Freedom is enough for now: it is free forever.',
+    plWhyFree: 'From what you told us, Freedom is enough for now: it is free and records up to 90 sales a month.',
     plByAI: 'Suggestion written with AI. The app checked the plan and the price.', plThinking: 'Thinking about the plan that suits you best…',
     plSugTag: 'Suggested', plPayName: 'Pay for {name}', plPay: 'Choose', plYours: 'Your plan', plKeepFree: 'Stay free for now',
     plAskBiz: 'Tell us about your business and we will suggest the plan that suits you best.', plAskBizBtn: 'Tell us about my business',
     plOpening: 'Opening the payment page…',
     plErr: { not_ready: 'Payments are not ready yet.', offline: 'No internet. Try again when you are connected.', down: 'We couldn’t open the payment page. Try again in a moment.' },
     plPaidToast: 'Done: you now have {name}.',
+    plInclHead: 'Includes', plInclAll: 'Everything in {name}, plus:', plBest: 'Recommended', plForYou: 'Suggested for you',
+    plTag: { 0: 'To start recording', 1: 'Unlimited sales, good prices', 2: 'To collect what you’re owed', 3: 'To sell more' },
+    plCompare: 'Compare all plans', plCmpYes: 'Included', plCmpNo: 'Not included', plCmpVAll: 'Unlimited',
+    plCmpRows: ['Sales a month', 'Voice notes a month', 'Questions to VendeAI a month', 'Everything in one place', 'Collect and Restock tips', 'Upload sales from Excel', 'Suggested prices', 'WhatsApp reminders', 'Promo messages', 'What to restock before each campaign'],
+    plIncl: {
+      0: ['Up to 90 sales a month, typed, pasted or spoken', '10 voice notes a month', '5 questions to VendeAI a month', 'Everything in one place: what you earned, who owes you and your stock', 'Daily Collect and Restock tips', 'Upload your sales from Excel or Google Sheets', 'Your sales are saved even without internet'],
+      1: ['Unlimited sales', '100 voice notes a month', '30 questions to VendeAI a month', 'Suggested prices that cover everything it costs you'],
+      2: ['300 voice notes a month', '90 questions to VendeAI a month', 'Payment reminders ready to send on WhatsApp to each person who owes you, with the amount and date'],
+      3: ['1,000 voice notes a month', '150 questions to VendeAI a month', 'Promo messages ready to post', 'What to restock before each catalog campaign']
+    },
+    plCur: 'Prices in {cur}, every month. Cancel any time.',
+    curNames: { PE: 'Peruvian soles', MX: 'Mexican pesos', CO: 'Colombian pesos', CL: 'Chilean pesos', BR: 'Brazilian reais', AR: 'Argentine pesos', USD: 'US dollars' },
     mods: { cobrar: ['Collect module', 'Ready-to-send WhatsApp reminders for whoever owes you.'], precios: ['Prices module', 'Suggests prices that cover everything it costs you.'], vender: ['Sell more module', 'Ready promo messages and what to restock before each campaign.'] },
     why: { credit: 'because you sell on credit or in installments', cobrar: 'because collecting is hard for you', precios: 'because setting prices is hard for you', ganancia: 'so every sale leaves you a profit', wholesale: 'because you have wholesale and retail prices', vender: 'because you want to sell more', catalogo: 'because you sell by catalog', reponer: 'because you want to know what to restock' },
     hCostPriceW: 'Cost you {cost} · you sell at {price} · wholesale {wholesale}',
@@ -1243,6 +1349,21 @@ const I18N = {
     fSignIn: 'Log in to keep files.',
     aiReading: 'Reading…',
     aiRead: 'Read with AI. Check before saving.',
+    aiNeedsHuman: 'Look closely at this sale: the message isn’t fully clear.',
+    aiPartial: 'The AI couldn’t read all of this message. Check each field before saving.',
+    askLeft: '{n} questions left this month.', askLeftOne: '1 question left this month.', askLeftNone: 'No questions left this month.',
+    askLimit: 'You used your {n} questions this month. Move to {plan} to get {m} a month.', askLimitTop: 'You used your {n} questions this month. They renew on the 1st of each month.',
+    askTitle: 'Ask VendeAI', askSub: 'It answers only from your sales, customers, products and the file you pick.',
+    askLabel: 'Your question', askPh: 'E.g.: How much does María owe me?', askBtn: 'Ask', askBusy: 'Looking in your data…',
+    askFile: 'Also ask about a file (optional)', askNoFile: 'No file',
+    askNotFound: 'I couldn’t find this in your data.', askUnsure: 'I couldn’t confirm that answer with your data, so I won’t show it.',
+    askEmpty: 'Type your question.', askDown: 'I couldn’t ask right now. Try again in a moment.',
+    askFileBig: 'That file is too big to ask about (3 MB max).', askFileOld: 'That Excel file is the old format (.xls). Save it as .xlsx to ask about it.',
+    askFileErr: 'The file couldn’t be opened. Try again.', askFileCheck: 'Check the file: numbers that come from it couldn’t be verified.',
+    askFrom: 'Where this comes from', askPeriods: { today: 'today', yesterday: 'yesterday', week: 'this week', month: 'this month' },
+    srcSale: 'Sale on {date}: {qty} × {product}, {customer}', srcCustomer: 'Customer: {name}', srcProduct: 'Product: {name}',
+    srcSummary: 'Summary for {period}', srcDebts: 'Summary of what you’re owed', srcFile: 'File: {name}',
+    hUrgent: 'Urgent',
     aiFail: {
       slow: 'The AI took too long, so we used the basic reader. Check the card carefully.',
       busy: 'The AI is very busy right now, so we used the basic reader. Check the card carefully.',
@@ -1385,7 +1506,7 @@ function seedData() {
   };
 }
 
-const APP_VERSION = '0.13.9';
+const APP_VERSION = '0.15.2';
 // Current version of each legal document. Changing a version asks the seller to accept again.
 const DOCS = {
   terminos: { version: '1.0', language: 'es', file: '../legal/terminos-y-condiciones.html' },
@@ -1597,7 +1718,8 @@ function newDraft(text, parsed) {
     dueDate: p.dueDate || (p.installments > 1 ? toISO(addDays(today, 7)) : ''),
     // What the message did not say, so the card asks instead of guessing.
     askProduct: !p.productId, askQty: p.qty === null, askPrice: p.unitPrice === null && !product,
-    askPaid: p.paidMode === null, askCustomer: !p.customerName
+    askPaid: p.paidMode === null, askCustomer: !p.customerName,
+    ai: p.ai || null
   };
 }
 
@@ -1658,6 +1780,9 @@ function renderCard() {
   <section class="card" aria-label="${esc(t('cardTitle'))}">
     <h3>${esc(t('cardTitle'))}</h3>
     ${d.byAI ? `<p class="ai-tag">${esc(t('aiRead'))}</p>` : ''}
+    ${d.ai && d.ai.summary ? `<p class="ai-sum">${esc(d.ai.summary)}</p>` : ''}
+    ${d.ai && d.ai.needsHuman ? `<p class="ai-warn">${esc(t('aiNeedsHuman'))}</p>` : ''}
+    ${d.ai && d.ai.partial ? `<p class="ai-warn">${esc(t('aiPartial'))}</p>` : ''}
 
     <div class="field" id="f-product">
       <label for="c-product">${esc(t('product'))}</label>
@@ -1824,6 +1949,7 @@ function logChange(type, detail) { data.log.push({ at: new Date().toISOString(),
 function saveSale() {
   const d = draft, c = compute(d);
   if (!c.ready) return;
+  if (salesLeft() <= 0) return salesLimitSay();
 
   let product = c.product;
   if (c.isNew) {
@@ -1858,6 +1984,7 @@ function saveSale() {
     paid: c.paid, owed: c.owed, schedule: c.schedule.map(s => ({ due: s.due || null, amount: s.amount, paid: false })),
     undone: false
   };
+  if (d.ai) sale.ai = { urgency: d.ai.urgency, summary: d.ai.summary, needsHuman: d.ai.needsHuman };
   if (d.importRef) {
     const [platform, idx] = d.importRef.split(':');
     sale.source = platform;
@@ -1873,6 +2000,11 @@ function saveSale() {
   document.getElementById('saleText').value = '';
   renderSales(); renderHome();
   toast(t('saved', { product: product.name, n: product.stock }));
+  const left = salesLeft();
+  if (left <= 10) {
+    if (left === 0) salesLimitSay();
+    else { const m = document.getElementById('readMsg'); m.textContent = t(left === 1 ? 'salesLeftOne' : 'salesLeft', { n: left }); m.hidden = false; }
+  }
 }
 
 function undoSale(id) {
@@ -1930,10 +2062,212 @@ function periodStart() {
   return toISO(addDays(today, -((today.getDay() + 6) % 7))); // week starts Monday
 }
 function daysBetween(aISO, bISO) { return Math.round((parseISO(bISO) - parseISO(aISO)) / 86400000); }
+// How urgent one unpaid installment is, 1-5. The AI's number is from the day of the sale, so the app's own
+// date math wins when it says more: late or due today = 5, due within 7 days = at least 4.
+function debtUrgency(x, todayISO) {
+  const ai = x.sale.ai && Number.isInteger(x.sale.ai.urgency) ? x.sale.ai.urgency : 3;
+  if (!x.due) return ai;
+  const days = daysBetween(todayISO, x.due);
+  return days <= 0 ? 5 : days <= 7 ? Math.max(ai, 4) : ai;
+}
+
+/* ------------------------------------------------------------------
+   Pregúntale a VendeAI: answers only from this seller's own data.
+   1. askContext() picks the records that matter for the question, in plain code (no AI).
+      The phone only holds this seller's notebook, files are listed with her own session
+      (Storage refuses other folders), and the AI server has no database access, so no
+      other seller's data can ever be sent.
+   2. The AI must answer only from those records (and one file she picks); if the answer
+      is not there it says so.
+   3. askCheck() keeps only sources we actually sent and numbers that are in them, and the
+      screen lists where the answer came from.
+------------------------------------------------------------------ */
+const ASK_MAX = 60, ASK_FILE_MAX = 3 * 1024 * 1024, ASK_TIMEOUT_MS = 20000;
+let ask = { q: '', file: '', busy: false, res: null };
+
+function askContext(q) {
+  const nq = ' ' + norm(q).replace(/[^a-z0-9]+/g, ' ') + ' ';
+  const has = re => re.test(nq);
+  const today = todayDate(), todayISO = toISO(today);
+  const weekStart = toISO(addDays(today, -((today.getDay() + 6) % 7)));
+  const monthStart = toISO(new Date(today.getFullYear(), today.getMonth(), 1));
+  const live = data.sales.filter(s => !s.undone).sort((a, b) => b.at - a.at);
+  const cuName = id => { const c = data.customers.find(x => x.id === id); return c ? c.name : ''; };
+  const pName = id => { const p = productById(id); return p ? p.name : ''; };
+  const first = w => norm(w).split(/\s+/)[0];
+  const custs = data.customers.filter(c => first(c.name).length >= 2 && nq.includes(' ' + first(c.name) + ' '));
+  const prods = data.products.filter(p => [p.name].concat(p.aliases || []).some(w => first(w).length >= 3 && nq.includes(' ' + first(w).replace(/s$/, ''))));
+  let period = null;
+  if (has(/ (hoy|today|hoje) /)) period = { key: 'today', from: todayISO };
+  else if (has(/ (ayer|yesterday|ontem) /)) period = { key: 'yesterday', from: toISO(addDays(today, -1)), to: toISO(addDays(today, -1)) };
+  else if (has(/ (semana|week) /)) period = { key: 'week', from: weekStart };
+  else if (has(/ (mes|month) /)) period = { key: 'month', from: monthStart };
+  const about = {
+    debt: has(/ (deb|deud|cobr|owe|debt|dev|fiad|credit|cuot|parcel)/),
+    stock: has(/ (stock|qued|repon|inventa|estoq|repor|restock|left|sobr)/),
+    sales: has(/ (gan|vend|venta|vendi|earn|sold|sale|lucr|total|cuant|quant|much)/)
+  };
+
+  const recs = [];
+  const add = (id, text, src) => { if (recs.length < ASK_MAX && !recs.some(r => r.id === id)) recs.push({ id, text, src }); };
+  const saleRec = s => {
+    const next = s.schedule.find(x => !x.paid), left = remaining(s);
+    add('sale:' + s.id, `sale date=${s.date} product="${pName(s.productId)}" qty=${s.qty} unit_price=${money(s.unitPrice)} total=${money(s.total)} customer="${cuName(s.customerId) || 'none'}" channel=${s.channel || 'none'} paid_so_far=${money(round2(s.total - left))} still_owed=${money(left)}${next && next.due ? ' next_due=' + next.due : ''}`,
+      { k: 'sale', date: s.date, qty: s.qty, product: pName(s.productId), customer: cuName(s.customerId) || t('noCustomer') });
+  };
+  const custRec = c => {
+    const mine = live.filter(s => s.customerId === c.id);
+    add('customer:' + c.id, `customer name="${c.name}" purchases=${mine.length} total_bought=${money(round2(mine.reduce((a, s) => a + s.total, 0)))} total_still_owed=${money(round2(mine.reduce((a, s) => a + remaining(s), 0)))}${mine[0] ? ' last_purchase=' + mine[0].date : ''}`,
+      { k: 'customer', name: c.name });
+  };
+  const prodRec = p => {
+    const sold = live.filter(s => s.productId === p.id);
+    add('product:' + p.id, `product name="${p.name}" stock_left=${p.stock} cost=${money(p.cost)} retail_price=${money(p.retail)} wholesale_price=${money(p.wholesale)} units_sold=${sold.reduce((a, s) => a + s.qty, 0)}`,
+      { k: 'product', name: p.name });
+  };
+  const sumRec = (key, from, to) => {
+    const ss = live.filter(s => s.date >= from && (!to || s.date <= to));
+    const total = round2(ss.reduce((a, s) => a + s.total, 0));
+    const costs = round2(ss.reduce((a, s) => a + s.qty * (s.unitCost ?? (productById(s.productId) || { cost: 0 }).cost), 0));
+    add('summary:' + key, `summary period=${key} from=${from} to=${to || todayISO} number_of_sales=${ss.length} sales_total=${money(total)} direct_costs=${money(costs)} earned=${money(round2(total - costs))}`,
+      { k: 'summary', period: key });
+  };
+  const debtRec = () => {
+    const owing = data.customers.map(c => ({ c, owed: round2(live.filter(s => s.customerId === c.id).reduce((a, s) => a + remaining(s), 0)) })).filter(x => x.owed > 0);
+    add('debts:all', `debts total_still_owed=${money(round2(live.reduce((a, s) => a + remaining(s), 0)))} customers_who_owe=${owing.length}`, { k: 'debts' });
+    owing.sort((a, b) => b.owed - a.owed).forEach(x => custRec(x.c));
+  };
+
+  custs.forEach(c => { custRec(c); live.filter(s => s.customerId === c.id).slice(0, 20).forEach(saleRec); });
+  prods.forEach(p => { prodRec(p); live.filter(s => s.productId === p.id).slice(0, 10).forEach(saleRec); });
+  if (about.debt && !custs.length) { debtRec(); live.filter(s => remaining(s) > 0).slice(0, 20).forEach(saleRec); }
+  if (about.stock && !prods.length) data.products.forEach(prodRec);
+  if (period) { sumRec(period.key, period.from, period.to); live.filter(s => s.date >= period.from && (!period.to || s.date <= period.to)).slice(0, 30).forEach(saleRec); }
+  else if (about.sales) { sumRec('week', weekStart); sumRec('month', monthStart); }
+  if (!recs.length) { sumRec('month', monthStart); debtRec(); data.products.slice(0, 20).forEach(prodRec); live.slice(0, 10).forEach(saleRec); }
+  return recs;
+}
+
+function askSourceLabel(r) {
+  const s = r.src;
+  if (s.k === 'sale') return t('srcSale', { date: fmtDate(s.date), qty: s.qty, product: s.product, customer: s.customer });
+  if (s.k === 'customer') return t('srcCustomer', { name: s.name });
+  if (s.k === 'product') return t('srcProduct', { name: s.name });
+  if (s.k === 'summary') return t('srcSummary', { period: t('askPeriods')[s.period] });
+  return t('srcDebts');
+}
+
+// The one file she picked, read with her own session. Excel goes as text; JPG, PNG and PDF as the file itself.
+async function askFilePart(f) {
+  if (/\.xls$/i.test(f.name)) return { error: 'askFileOld' };
+  const res = await sb.storage.from(f.bucket).download(f.path).catch(() => ({ error: true }));
+  if (res.error || !res.data) return { error: 'askFileErr' };
+  const blob = res.data;
+  if (/\.xlsx$/i.test(f.name)) {
+    const rows = await xlsxRows(await blob.arrayBuffer()).catch(() => null);
+    if (!rows) return { error: 'askFileErr' };
+    return { file: { name: f.name, text: rows.slice(0, 300).map(r => r.join(' | ')).join('\n').slice(0, 30000) } };
+  }
+  if (blob.size > ASK_FILE_MAX) return { error: 'askFileBig' };
+  const mime = await fileType(new File([blob], f.name));
+  if (!BASIC.includes(mime)) return { error: 'askFileErr' };
+  const b64 = await new Promise(ok => {
+    const fr = new FileReader();
+    fr.onload = () => ok(String(fr.result).split(',')[1] || '');
+    fr.onerror = () => ok('');
+    fr.readAsDataURL(blob);
+  });
+  return b64 ? { file: { name: f.name, mime, data: b64 } } : { error: 'askFileErr' };
+}
+
+// Check the AI's answer before showing it. Anything odd shows a plain message instead.
+function askCheck(a, recs, filePart, q) {
+  if (!a || typeof a !== 'object' || typeof a.found !== 'boolean' || typeof a.answer !== 'string' || !Array.isArray(a.sources)) return { msg: t('askUnsure') };
+  if (!a.found) return { msg: t('askNotFound') };
+  const byId = Object.fromEntries(recs.map(r => [r.id, r]));
+  const used = [...new Set(a.sources.filter(id => typeof id === 'string'))];
+  const fromFile = !!filePart && used.includes('file');
+  const srcs = used.filter(id => byId[id]).map(id => askSourceLabel(byId[id]));   // sources we never sent are dropped
+  if (fromFile) srcs.push(t('srcFile', { name: filePart.name }));
+  const answer = a.answer.trim().slice(0, 600);
+  if (!answer || !srcs.length) return { msg: t('askNotFound') };
+  // Every number must be in the records or the question. A file's numbers can't be checked here, so those answers say so.
+  if (!fromFile) {
+    const known = numbersIn(recs.map(r => r.text).join(' ') + ' ' + q);
+    if (!numbersIn(answer).every(n => known.includes(n))) return { msg: t('askUnsure') };
+  }
+  return { answer, srcs, fromFile };
+}
+
+// Questions a month per plan, counted when the AI answers (on the phone for now, like voice notes).
+function askUse() {
+  const month = toISO(todayDate()).slice(0, 7);
+  return data.ask && data.ask.month === month ? data.ask : { month, count: 0 };
+}
+const askLeft = () => Math.max(0, ASK_CAP[tierNow()] - askUse().count);
+const capText = n => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+
+async function runAsk() {
+  const q = ask.q.trim();
+  if (ask.busy) return;
+  if (!q) { ask.res = { msg: t('askEmpty') }; return renderAsk(); }
+  if (askLeft() <= 0) { ask.res = { limit: true }; return renderAsk(); }
+  ask.busy = true; ask.res = null; renderAsk();
+  const recs = askContext(q);
+  let filePart = null;
+  const f = ask.file && sb && user && files.uid === user.id ? files.list.find(x => x.path === ask.file) : null;
+  if (f) {
+    const got = await askFilePart(f);
+    if (got.error) { ask.busy = false; ask.res = { msg: t(got.error) }; return renderAsk(); }
+    filePart = got.file;
+  }
+  const res = await aiCall('ask', { question: q.slice(0, 300), today: toISO(todayDate()), records: recs.map(r => ({ id: r.id, text: r.text })), file: filePart }, ASK_TIMEOUT_MS);
+  ask.busy = false;
+  if (!res.error) { const used = askUse(); data.ask = { month: used.month, count: used.count + 1 }; saveData(); }
+  ask.res = res.error ? { msg: t('askDown') } : askCheck(res.answer, recs, filePart, q);
+  renderAsk();
+}
+
+function renderAsk() {
+  const box = document.getElementById('askBox');
+  if (!box) return;
+  const list = sb && user && files.uid === user.id ? files.list : [];
+  if (ask.file && !list.some(f => f.path === ask.file)) ask.file = '';
+  const r = ask.res;
+  box.innerHTML = `<div class="panel ask">
+    <h2>${esc(t('askTitle'))}</h2>
+    <p class="meta ask-sub">${esc(t('askSub'))}</p>
+    <div class="field"><label for="askQ">${esc(t('askLabel'))}</label>
+      <input id="askQ" maxlength="300" placeholder="${esc(t('askPh'))}" value="${esc(ask.q)}" autocomplete="off"></div>
+    ${list.length ? `<div class="field"><label for="askFile">${esc(t('askFile'))}</label>
+      <select id="askFile"><option value="">${esc(t('askNoFile'))}</option>${list.map(f => `<option value="${esc(f.path)}" ${f.path === ask.file ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select></div>` : ''}
+    <button class="btn" id="askBtn" ${ask.busy ? 'disabled' : ''}>${esc(t(ask.busy ? 'askBusy' : 'askBtn'))}</button>
+    ${askLeft() <= 10 && !(r && r.limit) ? `<p class="meta ask-left">${esc(askLeft() === 0 ? t('askLeftNone') : askLeft() === 1 ? t('askLeftOne') : t('askLeft', { n: askLeft() }))}</p>` : ''}
+    ${r ? (r.answer ? `<div class="ask-ans" role="status"><p>${esc(r.answer)}</p>
+      ${r.fromFile ? `<p class="meta">${esc(t('askFileCheck'))}</p>` : ''}
+      <p class="ask-from">${esc(t('askFrom'))}</p>
+      <ul class="ask-src">${r.srcs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`
+      : r.limit ? `<div class="ask-ans" role="status"><p>${esc(tierNow() < 3
+          ? t('askLimit', { n: capText(ASK_CAP[tierNow()]), plan: TIER_NAMES[tierNow() + 1], m: capText(ASK_CAP[tierNow() + 1]) })
+          : t('askLimitTop', { n: capText(ASK_CAP[3]) }))}</p>
+        ${tierNow() < 3 ? `<button type="button" class="btn ghost sm" id="askPlans">${esc(t('seePlans'))}</button>` : ''}</div>`
+      : `<div class="ask-ans" role="status"><p class="ask-none">${esc(r.msg)}</p></div>`) : ''}
+  </div>`;
+  const ap = document.getElementById('askPlans');
+  if (ap) ap.addEventListener('click', goPlans);
+  const qi = document.getElementById('askQ');
+  qi.addEventListener('input', () => { ask.q = qi.value; });
+  qi.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runAsk(); } });
+  const fs = document.getElementById('askFile');
+  if (fs) fs.addEventListener('change', () => { ask.file = fs.value; });
+  document.getElementById('askBtn').addEventListener('click', runAsk);
+}
 
 function renderHome() {
   const body = document.getElementById('homeBody');
   if (!body) return;
+  const askBox = document.getElementById('askBox');
+  if (askBox && !askBox.contains(document.activeElement)) renderAsk();   // never wipe what she's typing
   claimPayment();
   document.querySelectorAll('[data-period]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
   const start = periodStart();
@@ -1956,8 +2290,9 @@ function renderHome() {
   const owers = Object.entries(debts).map(([cid, items]) => {
     items.sort((a, b) => (a.due || '9999') < (b.due || '9999') ? -1 : 1);
     const cu = data.customers.find(c => c.id === cid);
-    return { cid, name: cu ? cu.name : t('noCustomer'), total: round2(items.reduce((a, x) => a + x.amount, 0)), next: items[0] };
-  }).sort((a, b) => (a.next.due || '9999') < (b.next.due || '9999') ? -1 : 1);
+    return { cid, name: cu ? cu.name : t('noCustomer'), total: round2(items.reduce((a, x) => a + x.amount, 0)), next: items[0],
+      urgency: Math.max(...items.map(x => debtUrgency(x, todayISO))) };
+  }).sort((a, b) => b.urgency - a.urgency || ((a.next.due || '9999') < (b.next.due || '9999') ? -1 : 1));
   const owedTotal = round2(owers.reduce((a, o) => a + o.total, 0));
   const biz = bizOf();
   const showDebts = !(biz.answeredAt && !biz.credit) || owers.length > 0;
@@ -1992,7 +2327,7 @@ function renderHome() {
       <ul class="rows">${owers.length ? owers.map(o => {
         const late = o.next.due && o.next.due < todayISO ? daysBetween(o.next.due, todayISO) : 0;
         return `<li>
-          <div><div><strong>${esc(o.name)}</strong> · <span class="num owes">${esc(t('owesTag', { amount: money(o.total) }))}</span></div>
+          <div><div><strong>${esc(o.name)}</strong> · <span class="num owes">${esc(t('owesTag', { amount: money(o.total) }))}</span>${o.urgency >= 4 ? ` <span class="pill">${esc(t('hUrgent'))}</span>` : ''}</div>
             <div class="meta ${late ? 'late' : ''}">${esc(t('hNext', { amount: money(o.next.amount), date: fmtDate(o.next.due) }))}${late ? ' · ' + esc(t('hLate', { n: late })) : ''}</div></div>
           <div class="who-actions">
             ${o.cid !== 'none' ? `<button class="btn ghost sm wa" data-remind="${o.cid}">${esc(t('hRemind'))}</button>` : ''}
@@ -2427,7 +2762,7 @@ function addImportedSale(r, source) {
   const sale = {
     id: uid('s'), at: Date.now(), date: r.date || toISO(todayDate()), message: null,
     productId: product.id, qty: r.qty, unitPrice: r.unit, unitCost: product.cost, total, wholesale: false,
-    customerId: customer ? customer.id : null, channel: r.channel || null, source,
+    customerId: customer ? customer.id : null, channel: r.channel || null, source, imported: true,
     paid, owed, schedule: owed > 0 ? [{ due: null, amount: owed, paid: false }] : [], undone: false
   };
   data.sales.push(sale);
@@ -2840,6 +3175,7 @@ async function loadFiles() {
       size: (o.metadata && o.metadata.size) || 0, at: o.created_at || ''
     }))).sort((a, b) => b.at.localeCompare(a.at)) };
   renderFiles();
+  renderAsk();
 }
 
 function renderFiles() {
@@ -3418,7 +3754,22 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
    checks the payment with our server and leaves a note (vendeai_pago) that the
    app picks up here. The card is typed on Stripe's page, never on ours.
 ------------------------------------------------------------------ */
-const TIERS = { 0: 0, 1: 5.99, 2: 9.99, 3: 19.99 };
+const TIERS = { 0: 0, 1: 5.99, 2: 9.99, 3: 19.99 };          // US dollars, outside Peru
+// Prices in each country's own currency, the Peruvian tiers converted at 2026-11-26 rates (pitch/pricing.md).
+// US$ (TIERS) when the app is in English or the country isn't one of these. api/checkout.js has the same table.
+const LOCAL_PRICES = {
+  PE: { sym: 'S/ ', loc: 'es-PE', dec: 2, p: [19.90, 34.90, 69.90] },
+  MX: { sym: 'MX$ ', loc: 'es-MX', dec: 0, p: [109, 199, 399] },
+  CO: { sym: 'COP ', loc: 'es-CO', dec: 0, p: [20900, 35900, 71900] },
+  CL: { sym: 'CLP ', loc: 'es-CL', dec: 0, p: [5990, 10490, 20990] },
+  BR: { sym: 'R$ ', loc: 'pt-BR', dec: 2, p: [32.90, 57.90, 115.90] },
+  AR: { sym: 'ARS ', loc: 'es-AR', dec: 0, p: [8990, 15990, 31990] }
+};
+const VOICE_CAP = { 0: 10, 1: 100, 2: 300, 3: 1000 };        // voice notes a month per plan (pitch/pricing.md)
+const ASK_CAP = { 0: 5, 1: 30, 2: 90, 3: 150 };            // "Pregúntale a VendeAI" questions a month per plan
+const SALES_FREE = 90;                                         // sales a month on Freedom, typed, pasted or spoken
+// Which price list this seller sees: their country's, or US$ in English or for other countries.
+const planCur = () => { const c = data.profile && data.profile.country; return lang !== 'en' && LOCAL_PRICES[c] ? c : 'USD'; };
 const TIER_NAMES = { 0: 'Freedom', 1: 'Standard', 2: 'Medium', 3: 'Business' };
 
 // ----- WhatsApp reminder (Collect module) -----
@@ -3455,7 +3806,12 @@ function remindOnWhatsApp(o) {
 }
 const MOD_TIER = { precios: 1, cobrar: 2, vender: 3 };
 const PAY_KEY = 'vendeai_pago';
-const priceText = n => n ? 'US$ ' + TIERS[n].toFixed(2) : t('plFreePrice');
+function priceText(n) {
+  if (!n) return t('plFreePrice');
+  const L = LOCAL_PRICES[planCur()];
+  if (!L) return 'US$ ' + TIERS[n].toFixed(2);
+  return L.sym + L.p[n - 1].toLocaleString(L.loc, { minimumFractionDigits: L.dec, maximumFractionDigits: L.dec });
+}
 
 function claimPayment() {
   const p = load(PAY_KEY, null);
@@ -3481,7 +3837,7 @@ const planTried = new Set(), planRetried = new Set();
 let planBusy = false;
 function bizKey() {
   const p = data.profile || {}, b = bizOf();
-  return JSON.stringify([bizSectors(b), b.sectorOther, !!b.credit, !!b.wholesale, b.needs || [], p.sellChannels || [], p.payMethods || [], lang]);
+  return JSON.stringify([bizSectors(b), b.sectorOther, !!b.credit, !!b.wholesale, b.needs || [], p.sellChannels || [], p.payMethods || [], lang, planCur()]);
 }
 function suggestion() {
   const a = data.planAI;
@@ -3491,7 +3847,8 @@ function suggestion() {
 function planFromAI(p) {
   if (!p || !Number.isInteger(p.tier) || !(p.tier in TIERS)) return null;
   const why = String(p.why || '').trim();
-  const allowed = new Set(TIERS[p.tier].toFixed(2).match(/\d+/g).concat(String(TIERS[p.tier])));
+  const shown = priceText(p.tier), digits = shown.match(/\d+/g) || [];
+  const allowed = new Set(digits.concat(digits.join(''), String(parseFloat(shown.replace(/[^\d,.]/g, '').replace(/[.,](?=\d{3}\b)/g, '').replace(',', '.')))));
   if (!why || why.length > 300 || !(why.match(/\d+/g) || []).every(n => allowed.has(n))) return null;
   return { tier: p.tier, why };
 }
@@ -3509,7 +3866,7 @@ function askPlanAI() {
       hardest_for_them: names(b.needs, t('needs')),
       sales_recorded: data.sales.filter(x => !x.undone).length, products: data.products.length
     },
-    tiers: Object.keys(TIERS).map(n => ({ tier: Number(n), name: TIER_NAMES[n], price: n === '0' ? '0' : TIERS[n].toFixed(2), includes: t('plShort')[n] }))
+    tiers: Object.keys(TIERS).map(n => ({ tier: Number(n), name: TIER_NAMES[n], price: n === '0' ? '0' : priceText(Number(n)), includes: t('plShort')[n] }))
   }).then(res => {
     planBusy = false;
     if ((res.error === 'slow' || res.error === 'busy') && !planRetried.has(key)) { planRetried.add(key); planTried.delete(key); }   // one more try, on the next screen
@@ -3535,14 +3892,48 @@ function planPickHTML() {
         : sug.tier > 0 ? `<button class="btn" data-pay="${sug.tier}">${esc(t('plPayName', { name: TIER_NAMES[sug.tier] }))}</button>` : ''}
       <div class="pl-note">${esc(planBusy ? t('plThinking') : sug.ai ? t('plByAI') : '')}</div>
     </div>
-    <div class="pl-grid">${Object.keys(TIERS).map(Number).map(n => `<div class="pl-col ${n === sug.tier ? 'sug' : ''}">
-      <div class="nm">${esc(TIER_NAMES[n])}</div>
-      <div class="pr money">${n ? '$' + TIERS[n].toFixed(2) : '0'}</div>
-      <div class="wh">${esc(t('plShort')[n])}</div>
-      ${n === sug.tier && n !== mine ? `<div class="tag-sug">${esc(t('plSugTag'))}</div>` : ''}
-      ${action(n)}
-    </div>`).join('')}</div>
+    <div class="plan-cards">${Object.keys(TIERS).map(Number).map(n => planCardHTML(n, sug, mine, action)).join('')}</div>
+    ${planCompareHTML()}
+    <p class="pl-incl-note">${esc(t('plCur', { cur: t('curNames')[planCur()] }))}</p>
   </div>`;
+}
+
+// Pricing cards: name and what it's for, price, button, then what it includes.
+// Each plan has everything in the one before it. Medium (get paid) is the plan we recommend (pitch/pricing.md).
+const PLAN_BEST = 2;
+const CHECK_SVG = '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+function planCardHTML(n, sug, mine, action) {
+  return `<article class="plan-card${n === PLAN_BEST ? ' best' : ''}${n === mine ? ' mine' : ''}">
+    ${n === PLAN_BEST ? `<div class="plan-ribbon">${esc(t('plBest'))}</div>` : ''}
+    <h3 class="plan-name">${esc(TIER_NAMES[n])}</h3>
+    <p class="plan-tag">${esc(t('plTag')[n])}</p>
+    <div class="plan-price money">${esc(priceText(n))}${n ? ` <small>${esc(t('plMonth'))}</small>` : ''}</div>
+    ${n === sug.tier && n !== mine ? `<p class="plan-for-you">${esc(t('plForYou'))}</p>` : ''}
+    ${action(n)}
+    <p class="plan-eyebrow">${esc(t('plInclHead'))}</p>
+    ${n ? `<p class="pl-incl-all">${esc(t('plInclAll', { name: TIER_NAMES[n - 1] }))}</p>` : ''}
+    <ul class="plan-list">${t('plIncl')[n].map(x => `<li>${CHECK_SVG}<span>${esc(x)}</span></li>`).join('')}</ul>
+  </article>`;
+}
+
+// Side-by-side comparison, folded away. Each feature is a full-width row, its four answers under the plan names,
+// so it fits a 360px phone. 1 = included, 0 = not, a string = the amount.
+const PLAN_CMP = [[SALES_FREE, 'all', 'all', 'all'], [VOICE_CAP[0], VOICE_CAP[1], VOICE_CAP[2], VOICE_CAP[3]], [ASK_CAP[0], ASK_CAP[1], ASK_CAP[2], ASK_CAP[3]], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [0, 1, 1, 1], [0, 0, 1, 1], [0, 0, 0, 1], [0, 0, 0, 1]];
+function planCompareHTML() {
+  const rows = t('plCmpRows'), tiers = Object.keys(TIERS).map(Number);
+  const cell = (v, n) => `<td${n === PLAN_BEST ? ' class="best"' : ''}>${
+    v === 'all' ? esc(t('plCmpVAll'))
+    : v > 1 ? esc(v.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US'))
+    : v ? CHECK_SVG + `<span class="sr-only">${esc(t('plCmpYes'))}</span>`
+    : `<span class="no" aria-hidden="true">—</span><span class="sr-only">${esc(t('plCmpNo'))}</span>`}</td>`;
+  return `<details class="pl-incl">
+    <summary>${esc(t('plCompare'))}</summary>
+    <table class="plan-cmp">
+      <thead><tr>${tiers.map(n => `<th scope="col"${n === PLAN_BEST ? ' class="best"' : ''}>${esc(TIER_NAMES[n])}</th>`).join('')}</tr></thead>
+      <tbody>${PLAN_CMP.map((r, i) => `<tr class="cmp-label"><th scope="rowgroup" colspan="4">${esc(rows[i])}</th></tr>
+        <tr>${r.map((v, n) => cell(v, n)).join('')}</tr>`).join('')}</tbody>
+    </table>
+  </details>`;
 }
 
 function plansHTML() {
@@ -3595,7 +3986,7 @@ async function payTier(tier, btn) {
     if (session && session.access_token) headers.Authorization = 'Bearer ' + session.access_token;
     const r = await fetch('/api/checkout', {
       method: 'POST', headers,
-      body: JSON.stringify({ tier, lang }), signal: AbortSignal.timeout(15000)
+      body: JSON.stringify({ tier, lang, country: (data.profile && data.profile.country) || '' }), signal: AbortSignal.timeout(15000)
     });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.url && j.url.startsWith('https://checkout.stripe.com/')) { location.href = j.url; return; }
@@ -3614,7 +4005,7 @@ const AI_TIMEOUT_MS = 12000;
    Free plan: 10 notes a month, counted when one is written down. For now the count lives
    with the seller's data, like the plan itself (see design.md, Decisions).
 ------------------------------------------------------------------ */
-const VOICE_FREE = 10, VOICE_MAX_S = 60, VOICE_TIMEOUT_MS = 18000;
+const VOICE_MAX_S = 60, VOICE_TIMEOUT_MS = 18000;
 const VOICE_TYPES = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'];
 var voice = { rec: null, stream: null, chunks: [], start: 0, timer: null, cancel: false, busy: false };
 
@@ -3623,7 +4014,24 @@ function voiceUse() {
   const month = toISO(todayDate()).slice(0, 7);
   return data.voice && data.voice.month === month ? data.voice : { month, count: 0 };
 }
-const voiceLeft = () => (data.plan && data.plan.tier > 0) ? Infinity : Math.max(0, VOICE_FREE - voiceUse().count);
+const tierNow = () => (data.plan && data.plan.tier) || 0;
+const voiceLeft = () => Math.max(0, VOICE_CAP[tierNow()] - voiceUse().count);
+// Sales written down this month (typed, pasted or spoken). Imported history doesn't count.
+const salesThisMonth = () => { const m = toISO(todayDate()).slice(0, 7); return data.sales.filter(x => !x.undone && !x.imported && (x.date || '').slice(0, 7) === m).length; };
+const salesLeft = () => tierNow() > 0 ? Infinity : Math.max(0, SALES_FREE - salesThisMonth());
+function goPlans() { showTab('home'); setTimeout(() => { const el = document.querySelector('[data-panel="plans"]'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 300); }
+// Freedom used its sales: say so under the sale box, with a way to the plans. History stays open.
+function salesLimitSay() {
+  const m = document.getElementById('readMsg');
+  m.innerHTML = `${esc(t('salesLimit', { n: SALES_FREE, plan: TIER_NAMES[1] }))} <button type="button" class="btn ghost sm" id="limitPlans">${esc(t('seePlans'))}</button>`;
+  m.hidden = false;
+  document.getElementById('limitPlans').addEventListener('click', goPlans);
+}
+function voiceLimitText() {
+  const n = tierNow(), cap = VOICE_CAP[n];
+  return n < 3 ? t('voiceLimit', { n: cap, plan: TIER_NAMES[n + 1], m: VOICE_CAP[n + 1].toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US') })
+    : t('voiceLimitTop', { n: cap.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US') });
+}
 function voiceSay(text) { const m = document.getElementById('readMsg'); m.textContent = text; m.hidden = !text; }
 
 // "Leer venta" stays; the microphone sits next to it when the phone can record.
@@ -3647,7 +4055,8 @@ function voiceTime() { const s = Math.floor((Date.now() - voice.start) / 1000); 
 async function startVoice() {
   if (voice.busy || voice.rec) return;
   voiceSay('');
-  if (voiceLeft() <= 0) return voiceSay(t('voiceLimit', { n: VOICE_FREE }));
+  if (salesLeft() <= 0) return salesLimitSay();
+  if (voiceLeft() <= 0) return voiceSay(voiceLimitText());
   if (navigator.onLine === false) return voiceSay(t('voiceOffline'));
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
@@ -3751,7 +4160,18 @@ function saleFromAI(a, text, rules) {
   };
   // Where the AI left a gap, keep what the built-in reader found (it never invents either).
   for (const k in out) if (out[k] === null && rules[k] !== null && rules[k] !== undefined) out[k] = rules[k];
+  out.ai = aiExtras(a, nums);
   return out;
+}
+
+// The AI's own judgment on the sale: urgency 1-5, a one-sentence summary, and whether a person should look.
+// Each one is checked; anything missing or out of range becomes null, and the card says so (never a crash).
+function aiExtras(a, nums) {
+  const urgency = Number.isInteger(a.urgency) && a.urgency >= 1 && a.urgency <= 5 ? a.urgency : null;
+  let summary = typeof a.summary === 'string' ? a.summary.trim().replace(/\s+/g, ' ') : '';
+  if (!summary || summary.length > 200 || !numbersIn(summary).every(n => nums.includes(n))) summary = null;   // no invented numbers
+  const needsHuman = typeof a.needs_human === 'boolean' ? a.needs_human : null;
+  return { urgency, summary, needsHuman, partial: urgency === null || summary === null || needsHuman === null };
 }
 
 let reading = false;
@@ -3760,6 +4180,7 @@ async function readSale() {
   const msg = document.getElementById('readMsg');
   if (!text) { msg.textContent = t('emptyInput'); msg.hidden = false; return; }
   if (reading) return;
+  if (salesLeft() <= 0) return salesLimitSay();
   reading = true;
   msg.hidden = true;
   const btn = document.getElementById('readBtn');

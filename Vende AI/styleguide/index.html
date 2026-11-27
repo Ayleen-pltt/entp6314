@@ -138,11 +138,23 @@
   </div>
 
   <div class="sg-demo"><h3>Card and panel</h3>
-    <div class="card" style="margin-top:0"><h3>.card</h3><div class="total"><span>.total</span><span class="num">S/ 12.00</span></div></div>
+    <div class="card" style="margin-top:0"><h3>.card</h3>
+      <p class="ai-tag">.ai-tag · Leído con IA. Revisa antes de guardar.</p>
+      <p class="ai-sum">.ai-sum · María compró 2 labiales a 15 y debe la mitad para el viernes.</p>
+      <p class="ai-warn">.ai-warn · Mira bien esta venta: el mensaje no está del todo claro.</p>
+      <div class="total"><span>.total</span><span class="num">S/ 12.00</span></div></div>
     <div class="panel" style="margin-top:10px"><h2>.panel</h2><ul class="rows">
       <li><div><strong>María</strong><div class="meta">.rows .meta</div></div><span class="num">S/ 3.00</span></li>
       <li><div><strong>Ana</strong><div class="meta late">.late · 3 días de atraso</div></div><span class="num">S/ 6.00</span></li>
     </ul><div class="bar" style="margin-bottom:12px"><span style="width:60%"></span></div></div>
+    <div class="panel ask" style="margin-top:10px"><h2>.panel.ask · Pregúntale a VendeAI</h2>
+      <p class="meta ask-sub">.ask-sub · Responde solo con tus ventas, clientes, productos y el archivo que elijas.</p>
+      <button class="btn">Preguntar</button>
+      <div class="ask-ans"><p>.ask-ans · María te debe S/ 6.00; el próximo pago vence el viernes.</p>
+        <p class="ask-from">.ask-from · De dónde sale</p>
+        <ul class="ask-src"><li>.ask-src · Cliente: María</li><li>Venta del 18 nov: 2 × Labial rojo, María</li></ul></div>
+      <div class="ask-ans"><p class="ask-none">.ask-none · No encontré esto en tus datos.</p></div>
+    </div>
   </div>
 
   <div class="sg-demo"><h3>Numbers</h3><div class="stats">
@@ -172,11 +184,16 @@
   </nav></div>
 
   <div class="sg-demo"><h3>Plans</h3>
-    <div class="pl-sug"><div class="pl-eyebrow">.pl-eyebrow</div><div class="pl-basis">.pl-basis</div><div class="pl-name">Standard</div><div class="pl-price money">US$5.99 <small>al mes</small></div><p class="pl-why">.pl-why</p><button class="btn">Elegir</button><p class="pl-note">.pl-note</p></div>
-    <div class="pl-grid">
-      <div class="pl-col"><div class="nm">Freedom</div><div class="pr money">0</div><div class="wh">.pl-col</div><span class="pill">Tu plan</span></div>
-      <div class="pl-col sug"><div class="nm">Standard</div><div class="pr money">$5.99</div><div class="wh">.pl-col.sug</div><div class="tag-sug">.tag-sug</div><button class="btn">Elegir</button></div>
+    <div class="pl-sug"><div class="pl-eyebrow">.pl-eyebrow</div><div class="pl-basis">.pl-basis</div><div class="pl-name">Standard</div><div class="pl-price money">S/ 19.90 <small>al mes</small></div><p class="pl-why">.pl-why</p><button class="btn">Elegir</button><p class="pl-note">.pl-note</p></div>
+    <div class="plan-cards">
+      <article class="plan-card"><h3 class="plan-name">Standard</h3><p class="plan-tag">.plan-tag</p><div class="plan-price money">S/ 19.90 <small>al mes</small></div><p class="plan-for-you">.plan-for-you</p><button class="btn">Elegir</button><p class="plan-eyebrow">.plan-eyebrow</p><p class="pl-incl-all">.pl-incl-all</p><ul class="plan-list"><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>.plan-list li .ck</span></li></ul></article>
+      <article class="plan-card best"><div class="plan-ribbon">.plan-ribbon</div><h3 class="plan-name">Medium</h3><p class="plan-tag">.plan-card.best</p><div class="plan-price money">S/ 34.90 <small>al mes</small></div><button class="btn">Elegir</button></article>
     </div>
+    <details class="pl-incl" open><summary>.pl-incl summary</summary>
+      <table class="plan-cmp"><thead><tr><th>Freedom</th><th>Standard</th><th class="best">Medium</th><th>Business</th></tr></thead>
+      <tbody><tr class="cmp-label"><th colspan="4">.plan-cmp .cmp-label</th></tr><tr><td><span class="no">—</span></td><td><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></td><td class="best"><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></td><td>Sin límite</td></tr></tbody></table>
+    </details>
+    <p class="pl-incl-note">.pl-incl-note</p>
     <div class="rec"><h2>.rec</h2><p class="rec-free">.rec-free</p><div class="rec-item">.rec-item<div class="rec-why">.rec-why</div></div></div>
   </div>
 
@@ -199,9 +216,9 @@
 <script>
 const TYPE = [
   ['48px','.stat.big .v (32px when long)','S/ 486.50','font-family:var(--font-heading);font-weight:800'],
-  ['32px','.pl-name, .greet .ico','Standard','font-family:var(--font-heading);font-weight:600'],
-  ['24px','h1, .stat .v, .pl-price','Heading one','font-family:var(--font-heading);font-weight:700'],
-  ['20px','h2, .logo, .pl-col .pr, .drop strong','Heading two','font-family:var(--font-heading);font-weight:700'],
+  ['32px','.pl-name, .plan-price, .greet .ico','Standard','font-family:var(--font-heading);font-weight:600'],
+  ['24px','h1, .stat .v, .pl-price, .plan-name','Heading one','font-family:var(--font-heading);font-weight:700'],
+  ['20px','h2, .logo, .drop strong','Heading two','font-family:var(--font-heading);font-weight:700'],
   ['16px','body, .meta, .hint, .msg, .linkbtn, .as-text','Body text, the minimum for reading',''],
   ['14px','.wx, footer, .as-note, header buttons, .btn.sm','Small print and compact controls',''],
   ['12px','labels, .k, .tag, .pill, tab names','LABEL','font-weight:700;letter-spacing:.08em'],

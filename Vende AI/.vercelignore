@@ -9,3 +9,5 @@ probes/
 supabase/
 dev-server.mjs
 tools/
+evals/
+logs/

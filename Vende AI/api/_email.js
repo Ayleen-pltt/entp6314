@@ -76,16 +76,16 @@ const WELCOME = {
 };
 
 const RECEIPT = {
-  es: (plan, price) => ({ subject: `Tu plan ${plan} de VendeAI`, title: '¡Pago recibido!', button: 'Abrir VendeAI', p: [
-    `Ya tienes <b>VendeAI ${esc(plan)}</b> por <b>US$ ${esc(price)} al mes</b>. Se renueva cada mes hasta que lo canceles, y te avisamos antes de cada cobro.`,
+  es: (plan, price, cur) => ({ subject: `Tu plan ${plan} de VendeAI`, title: '¡Pago recibido!', button: 'Abrir VendeAI', p: [
+    `Ya tienes <b>VendeAI ${esc(plan)}</b> por <b>${esc(cur)} ${esc(price)} al mes</b>. Se renueva cada mes hasta que lo canceles, y te avisamos antes de cada cobro.`,
     'Si te arrepientes en los primeros 10 días, te devolvemos todo, sin preguntas. Puedes cancelar cuando quieras desde la app.',
     'Modo de prueba: este pago se hizo en el entorno de prueba de Stripe y no se cobró dinero real.'] }),
-  pt: (plan, price) => ({ subject: `Seu plano ${plan} do VendeAI`, title: 'Pagamento recebido!', button: 'Abrir o VendeAI', p: [
-    `Você já tem o <b>VendeAI ${esc(plan)}</b> por <b>US$ ${esc(price)} por mês</b>. Ele se renova todo mês até você cancelar, e avisamos antes de cada cobrança.`,
+  pt: (plan, price, cur) => ({ subject: `Seu plano ${plan} do VendeAI`, title: 'Pagamento recebido!', button: 'Abrir o VendeAI', p: [
+    `Você já tem o <b>VendeAI ${esc(plan)}</b> por <b>${esc(cur)} ${esc(price)} por mês</b>. Ele se renova todo mês até você cancelar, e avisamos antes de cada cobrança.`,
     'Se você se arrepender nos primeiros 10 dias, devolvemos tudo, sem perguntas. Você pode cancelar quando quiser pelo app.',
     'Modo de teste: este pagamento foi feito no ambiente de teste da Stripe e nenhum dinheiro real foi cobrado.'] }),
-  en: (plan, price) => ({ subject: `Your VendeAI ${plan} plan`, title: 'Payment received!', button: 'Open VendeAI', p: [
-    `You now have <b>VendeAI ${esc(plan)}</b> for <b>US$ ${esc(price)} a month</b>. It renews every month until you cancel, and we tell you before each charge.`,
+  en: (plan, price, cur) => ({ subject: `Your VendeAI ${plan} plan`, title: 'Payment received!', button: 'Open VendeAI', p: [
+    `You now have <b>VendeAI ${esc(plan)}</b> for <b>${esc(cur)} ${esc(price)} a month</b>. It renews every month until you cancel, and we tell you before each charge.`,
     'If you change your mind within the first 10 days, we refund everything, no questions asked. You can cancel any time in the app.',
     'Test mode: this payment was made in Stripe’s test environment and no real money was charged.'] })
 };
@@ -98,8 +98,8 @@ export function welcomeEmail(lang, name) {
   return { subject: m.subject, html: layout(l, m.title, m.p, m.button), text: `${m.title}\n\n${plain(m.p)}\n\n${APP_URL}` };
 }
 
-export function receiptEmail(lang, plan, price) {
+export function receiptEmail(lang, plan, price, cur = 'US$') {
   const l = RECEIPT[lang] ? lang : 'es';
-  const m = RECEIPT[l](plan, price);
+  const m = RECEIPT[l](plan, price, cur);
   return { subject: m.subject, html: layout(l, m.title, m.p, m.button), text: `${m.title}\n\n${plain(m.p)}\n\n${APP_URL}` };
 }
